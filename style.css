@@ -1,0 +1,77 @@
+
+/* make the cards glasmorphic if possible*/
+body {
+    background-color: #050806;
+    margin: 0;
+    font-family: sans-serif;
+    color: #f4f1ea;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: rgba(10, 14, 12, 0.85);
+    border-radius: 12px;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+
+button {
+    background-color: #1f6f43;
+    color:white;
+    border: 2px solid #d4a359;
+    padding: 10px 20px;
+    border-radius: 3px;
+    border-color: #d4a359;
+    transition: transform 0.4s ease;
+}
+button:hover {
+    transform: scale(1.5);
+}
+
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* start screen +card + containerinclduing the hoveer effect */
+#start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+#quiz-card-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+#dooms-card, #dunes-card {
+    width: 400px; 
+    height: 250px; 
+    background-color: #1a2e22;
+    border: 2px solid #d4a369;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.9s ease, box-shadow 0.3s ease;
+    margin: 20px;
+}
+
+#dooms-card:hover, #dunes-card:hover {
+    transform: translateY(-5px) scale(1.12);
+    box-shadow: 0 10px 20px rgba(212, 163, 89, 0.3)
+}
