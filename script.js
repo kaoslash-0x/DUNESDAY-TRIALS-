@@ -8,9 +8,12 @@ let score = 0;
 
 const start_screen = document.getElementById('start-screen')
 const quiz_screen = document.getElementById('quiz-screen')
+const result_screen = document.getElementById('result-screen')
 const start_button = document.getElementById('start-quiz')
 const dooms_card = document.getElementById('dooms-card')
 const dunes_card = document.getElementById('dunes-card')
+const restart_button = document.getElementById('restart')
+
 
 // to switch the state of the screen to qiz start or end
 function start_quiz(state) {
@@ -18,18 +21,59 @@ function start_quiz(state) {
 
     start_screen.classList.add('hidden')
     quiz_screen.classList.remove('hidden')
+    result_screen.classList.add('hidden')
 
     current_state = state
     current_question_index = 0
     
+    function load_question() {
+        const questions = quiz_data[current_state];
 
+        const current_q = questions[current_question_index];
+
+        document.getElementById('question-text').innerText = current_q.question;
+        
+        const options_container = document.getElementById("options-container");
+        options_container.innerHTML = '';
+
+        current_q.options.forEach(option_text => {
+            const btn = document.createElement('button');
+            btn.innerText = option_text;
+
+            //check for option/answer buttons clicked or not
+            btn.addEventListener('click', function() {
+                if (option_text === current_q.answer){
+                    score++
+                }
+                    current_question_index++
+                    if (current_question_index < questions.length){
+                        load_question()
+                    }
+                    else{
+                        quiz_screen.classList.add('hidden')
+                        result_screen.classList.remove('hidden')
+                        const result_title = document.getElementById('result-title')
+                        result_title.innerText = "You scored " + score + " out of " + questions.length
+
+                    }
+                
+                //answer check and score mark
+            });
+
+            options_container.appendChild(btn);
+        });
+    }
+    load_question()
     //function to load the nest quesiton 
 }
 
 
+
+
+
 // see if a button is clicked 
 start_button.addEventListener('click', function(){
-    start_quiz('general');
+    start_quiz('doom');
 });
 
 dooms_card.addEventListener('click', function(){
@@ -39,6 +83,18 @@ dooms_card.addEventListener('click', function(){
 dunes_card.addEventListener('click', function() {
     start_quiz('dune');
 });
+restart_button.addEventListener('click', function(){
+    start_screen.classList.remove('hidden')
+    quiz_screen.classList.add('hidden')
+    result_screen.classList.add('hidden')
+})
+
+
+
+
+
+
+
 
 // Questions and qiuz data workins
 const quiz_data = {
@@ -50,7 +106,7 @@ const quiz_data = {
     {
         question: "What did loki become at the end of Loki Season 2?",
         options: ["Died", "Became a kang variant", "Master of stories and controls the timelines", "the one with the time"],
-        answer: "the master of stories and controls the timelines"
+        answer: "Master of stories and controls the timelines"
     }
     //more questions to add
     ],
@@ -58,7 +114,7 @@ const quiz_data = {
     dune: [
         {
             question: "What is the valuable spice found on Arrakis called?",
-            option: ["Melange", "Arakis-Tea", "kardasheve", "Infinity sand"],
+            options: ["Melange", "Arakis-Tea", "kardasheve", "Infinity sand"],
             answer: "Melange"
         },
         //more quiestions!
