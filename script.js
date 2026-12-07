@@ -33,6 +33,9 @@ function start_quiz(state) {
 
         document.getElementById('question-text').innerText = current_q.question;
         
+        document.getElementById('progress-text').innerText = `Question ${current_question_index + 1} of ${questions.length}`
+
+        
         const options_container = document.getElementById("options-container");
         options_container.innerHTML = '';
 
@@ -44,6 +47,7 @@ function start_quiz(state) {
             btn.addEventListener('click', function() {
                 if (option_text === current_q.answer){
                     score++
+
                 }
                     current_question_index++
                     if (current_question_index < questions.length){
@@ -63,6 +67,7 @@ function start_quiz(state) {
             options_container.appendChild(btn);
         });
     }
+
     load_question()
     //function to load the nest quesiton 
 }
@@ -87,6 +92,7 @@ restart_button.addEventListener('click', function(){
     start_screen.classList.remove('hidden')
     quiz_screen.classList.add('hidden')
     result_screen.classList.add('hidden')
+    score = 0;
 })
 
 

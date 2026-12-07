@@ -1,10 +1,14 @@
 
 /* make the cards glasmorphic if possible*/
 body {
-    background-color: #050806;
     margin: 0;
     font-family: sans-serif;
     color: #f4f1ea;
+
+    background: radial-gradient(circle at center, #d4a359 0%, #1f6f43 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 main {
@@ -13,7 +17,6 @@ main {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: rgba(10, 14, 12, 0.85);
     border-radius: 12px;
     padding: 2rem;
     box-sizing: border-box;
@@ -65,15 +68,24 @@ button:hover {
 #dooms-card, #dunes-card {
     width: 400px; 
     height: 250px; 
-    background-color: #1a2e22;
-    border: 2px solid #d4a369;
     border-radius: 8px;
     cursor: pointer;
     transition: transform 0.9s ease, box-shadow 0.3s ease;
     margin: 20px;
+    
+    /*glass blur try effect*/
+    background-color: rgba(26, 46, 34, 0.35);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(213, 163, 89, 0.4);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    flex-direction: column;
 }
 
 #dooms-card:hover, #dunes-card:hover {
     transform: translateY(-5px) scale(1.12);
-    box-shadow: 0 10px 20px rgba(212, 163, 89, 0.3)
+    box-shadow: 0 8px 32px rgba(212, 163, 89, 0.3)
 }
