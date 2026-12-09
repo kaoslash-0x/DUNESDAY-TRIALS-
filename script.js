@@ -44,11 +44,19 @@ function start_quiz(state) {
             btn.innerText = option_text;
 
             //check for option/answer buttons clicked or not
+            
             btn.addEventListener('click', function() {
-                if (option_text === current_q.answer){
-                    score++
-
+                const is_correct = option_text === current_q.answer;
+                if (is_correct) {
+                    score++;
                 }
+                //time to transition in to the answer wrong or correct 
+                setTimeout(() => {
+                    btn.classList.add(is_correct ? 'correct' : 'wrong')
+                }, 300);
+                
+                // addding a time delay for the button transition to correct option or wrong 
+                setTimeout(() => {
                     current_question_index++
                     if (current_question_index < questions.length){
                         load_question()
@@ -56,10 +64,28 @@ function start_quiz(state) {
                     else{
                         quiz_screen.classList.add('hidden')
                         result_screen.classList.remove('hidden')
+                        //score  comparision
                         const result_title = document.getElementById('result-title')
                         result_title.innerText = "You scored " + score + " out of " + questions.length
-
+                        ///custom result description 
+                        const result_desc = document.getElementById('result-desc')
+                        if (score === questions.length){
+                            result_desc.innerText = "You have bested DOOM in the battle perhaps Arakis and all is fro you to control"
+                            restart_button.classList.add('hidden')
+                        }
+                        else if (score <= 0){
+                            result_desc.innerText = "Swallowed by Shai-Hulud! Study the sacred texts and try again."
+                            restart_button.classList.remove('hidden')
+                            restart_button.innerText = "Arise again earthling"
+                        }
+                        else{
+                            result_desc.innerText = "A worthy survivor of the sands, though DOOM remains unimpressed."
+                            restart_button.classList.remove('hidden')
+                            restart_button.innerText = "To the sacrad scrolls!"
+                        }
                     }
+                }, 1000);
+                    
                 
                 //answer check and score mark
             });
