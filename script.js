@@ -3,7 +3,7 @@
 
 // variables and stuff to check what state is on ein score etc..    
 let current_state = '';
-let current_question_index = '';
+let current_question_index = 0;
 let score = 0;
 
 const start_screen = document.getElementById('start-screen')
@@ -13,15 +13,23 @@ const start_button = document.getElementById('start-quiz')
 const dooms_card = document.getElementById('dooms-card')
 const dunes_card = document.getElementById('dunes-card')
 const restart_button = document.getElementById('restart')
-
+const doom_list = document.getElementById('doomslist')
+const dune_list = document.getElementById('duneslist')
+const watch_list = document.getElementById('watchlist')
 
 // to switch the state of the screen to qiz start or end
-function start_quiz(state) {
+function start_quiz(state) { // when the quiz is started 
     console.log("Selected track: " + state);
 
+    // hiding the other stuff while the states switch
     start_screen.classList.add('hidden')
     quiz_screen.classList.remove('hidden')
     result_screen.classList.add('hidden')
+
+    //hiding the watchlist of movies 
+    
+    watch_list.classList.add('hidden')
+
 
     current_state = state
     current_question_index = 0
@@ -46,6 +54,7 @@ function start_quiz(state) {
             //check for option/answer buttons clicked or not
             
             btn.addEventListener('click', function() {
+                options_container.querySelectorAll('button').forEach(b => b.disabled = true);
                 const is_correct = option_text === current_q.answer;
                 if (is_correct) {
                     score++;
@@ -64,6 +73,7 @@ function start_quiz(state) {
                     else{
                         quiz_screen.classList.add('hidden')
                         result_screen.classList.remove('hidden')
+
                         //score  comparision
                         const result_title = document.getElementById('result-title')
                         result_title.innerText = "You scored " + score + " out of " + questions.length
@@ -115,9 +125,12 @@ dunes_card.addEventListener('click', function() {
     start_quiz('dune');
 });
 restart_button.addEventListener('click', function(){
+
+    // hiding and showing screens after resteart button is pressed
     start_screen.classList.remove('hidden')
     quiz_screen.classList.add('hidden')
     result_screen.classList.add('hidden')
+    watch_list.classList.remove('hidden')
     score = 0;
 })
 
