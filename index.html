@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">   
     <title>DUNESDAY</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap">
 </head>
 <body>
 <main>
-<h1>DUNESDAY</h1>
-
+<a href="index.html">
+<img class="logo" src="pictures/titlelogo.jpg" alt="title dunesday">
+</a>
 <!--Start screen-->
 <div id="start-screen">
 <p>"These Dunes answer to me, for I am DOOM!"</p>
-<button id="start-quiz">Enter DUNESDAY</button>
+<button id="start-quiz">Enter DunesdaY</button>
 <div id="quiz-card-container">
     <div id="dooms-card">DOOMSDAY</div>
     <div id="dunes-card">DUNE-AL-Lisan</div>
@@ -44,7 +46,7 @@
 <!--Add the bg sound effects of Doomsday clockdonw (funny thing my anolog cloking is ticking beside me) + dunes bgm or something-->
 
 <section id="watchlist">
-
+<h3 style="position: center;";">Sacred scRolls</h3>
 <!--Getting across this child and indeted divs the most hectic part for me-->
 <!--ddoms media to watch list-->
     <div id="doomslist"> 
@@ -62,7 +64,7 @@
             </div>
             <div class="poster">
                 <img class= "must" src="pictures/avengers/multiStrange.jpg" alt="Dr.Strange in the Multiverse of Madness">
-                <p>Dr.Strange in the Multiverse of Madness</p>
+                <p style="font-size: 0.7rem;">Dr.Strange in the Multiverse of Madness</p>
             </div>
             <div class="poster">
                 <img class = "must" src="pictures/avengers/thunder.jpg" alt="Thunderbolts*">
@@ -142,7 +144,14 @@
 
 </section>
 
-
+<section id="countdown">
+<div class="glassbg">
+<span id="days">00</span>
+<span id="hours">00</span>
+<span id="minutes">00</span>
+<span id="seconds">00</span>
+</div>
+</section>
 
 <script src="script.js"></script>
 </body>
