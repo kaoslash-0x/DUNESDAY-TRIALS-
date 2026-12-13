@@ -210,3 +210,35 @@ const timerInterval = setInterval(update_countdown, 1000);
 
 
 
+
+// testing testing 1..2..3.. audio work in progress
+const tick_audio = document.getElementById('tick-audio');
+const dune_audio = document.getElementById('dune-audio');
+
+let audio_muted = false;
+
+function start_all_audio() {
+    if (audio_muted) return;
+
+    if (tick_audio) {
+        tick_audio.volume = 0.35;
+        tick_audio.play().catch(() => {});
+    }
+    
+    if (dune_audio) {
+        dune_audio.volume=0.25;
+        dune_audio.play().catch(() => {});
+    }
+}
+
+start_all_audio();
+
+
+function unlock_audio() {
+    start_all_audio();
+    document.removeEventListener('click', unlock_audio)
+    document.removeEventListener('keydown', unlock_audio)
+}
+
+document.addEventListener('click', unlock_audio)
+document.addEventListener('keydown', unlock_audio)
