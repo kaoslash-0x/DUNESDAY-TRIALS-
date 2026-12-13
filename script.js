@@ -17,6 +17,9 @@ const doom_list = document.getElementById('doomslist')
 const dune_list = document.getElementById('duneslist')
 const watch_list = document.getElementById('watchlist')
 
+const countdown = document.getElementById('countdown')
+
+
 // to switch the state of the screen to qiz start or end
 function start_quiz(state) { // when the quiz is started 
     console.log("Selected track: " + state);
@@ -26,10 +29,11 @@ function start_quiz(state) { // when the quiz is started
     quiz_screen.classList.remove('hidden')
     result_screen.classList.add('hidden')
 
-    //hiding the watchlist of movies 
+
+    //hiding the watchlist of movies and the count down
     
     watch_list.classList.add('hidden')
-
+    countdown.classList.add('hidden')
 
     current_state = state
     current_question_index = 0
