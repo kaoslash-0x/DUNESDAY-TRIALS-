@@ -6,6 +6,8 @@
     <title>DUNESDAY</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+80s+Fade&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Broken+Fax&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
@@ -14,7 +16,7 @@
 </a>
 <!--Start screen-->
 <div id="start-screen">
-<p>"These Dunes answer to me, for I am DOOM!"</p>
+<p style="font-family: 'Rubik Broken Fax';">"These Dunes answer to me, for I am DOOM!"</p>
 <button id="start-quiz">Enter DunesdaY</button>
 <div id="quiz-card-container">
     <div id="dooms-card">DOOMSDAY</div>
@@ -46,7 +48,7 @@
 <!--Add the bg sound effects of Doomsday clockdonw (funny thing my anolog cloking is ticking beside me) + dunes bgm or something-->
 
 <section id="watchlist">
-<h3 style="position: center;";">Sacred scRolls</h3>
+<h3 style="text-align: center;">Sacred scRolls</h3>
 <!--Getting across this child and indeted divs the most hectic part for me-->
 <!--ddoms media to watch list-->
     <div id="doomslist"> 
@@ -145,12 +147,29 @@
 </section>
 
 <section id="countdown">
-<div class="glassbg">
-<span id="days">00</span>
-<span id="hours">00</span>
-<span id="minutes">00</span>
-<span id="seconds">00</span>
-</div>
+    <p>DUNESDAY CLOCK</p>
+    <div class="glassbg">
+        <div class="unit">
+            <span id="days">00</span>
+            <p>DAYS</p>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="unit">
+            <span id="hours">00</span>
+            <p>HOURS</p>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="unit">
+            <span id="minutes">00</span>
+            <p>MINUTES</p>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="unit">
+            <span id="seconds">00</span>
+            <p>SECONDS</p>
+        </div>
+    </div>
+
 </section>
 
 <script src="script.js"></script>

@@ -20,6 +20,14 @@ const watch_list = document.getElementById('watchlist')
 const countdown = document.getElementById('countdown')
 
 
+// variables etc for clock
+const target_date = new Date("December 18, 2026 00:00:00")
+const days = document.getElementById('days')
+const hours = document.getElementById('hours')
+const minutes = document.getElementById('minutes')
+const seconds = document.getElementById('seconds')
+
+
 // to switch the state of the screen to qiz start or end
 function start_quiz(state) { // when the quiz is started 
     console.log("Selected track: " + state);
@@ -169,6 +177,36 @@ const quiz_data = {
         //more quiestions!
     ]
 }
+
+
+
+// clock work funstion
+function update_countdown() {
+    const now = Date.now();
+    const diff = target_date - now;
+
+    if (diff <= 0) {
+        if (days) days.textContent = "00";
+        if (hours) hours.textContent = "00";
+        if (minutes) minutes.textContent = "00";
+        if (seconds) seconds.textContent = "00";
+        clearInterval(timerInterval);
+        return;
+    }
+    //vars for updating the clock hands or digi hands what ever its called
+    const days_up = Math.floor(diff / (1000*60*60*24));
+    const hours_up = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes_up = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds_up = Math.floor((diff / 1000) % 60);
+
+    if (days) days.textContent = String(days_up).padStart(2, "0");
+    if (hours) hours.textContent = String(hours_up).padStart(2, "0");
+    if (minutes) minutes.textContent = String(minutes_up).padStart(2, "0");
+    if (seconds) seconds.textContent = String(seconds_up).padStart(2, "0");
+}
+
+update_countdown();
+const timerInterval = setInterval(update_countdown, 1000);
 
 
 
