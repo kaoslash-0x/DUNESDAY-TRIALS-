@@ -55,6 +55,8 @@ function start_quiz(state) { // when the quiz is started
         
         document.getElementById('progress-text').innerText = `Question ${current_question_index + 1} of ${questions.length}`
 
+        /*progress bar fill up*/
+        document.getElementById('progress-fill').style.width = `${((current_question_index + 1) / questions.length) * 100}%`
         
         const options_container = document.getElementById("options-container");
         options_container.innerHTML = '';
@@ -74,7 +76,7 @@ function start_quiz(state) { // when the quiz is started
                 //time to transition in to the answer wrong or correct 
                 setTimeout(() => {
                     btn.classList.add(is_correct ? 'correct' : 'wrong')
-                }, 300);
+                }, 100);
                 
                 // addding a time delay for the button transition to correct option or wrong 
                 setTimeout(() => {
@@ -103,7 +105,7 @@ function start_quiz(state) { // when the quiz is started
                         else{
                             result_desc.innerText = "A worthy survivor of the sands, though DOOM remains unimpressed."
                             restart_button.classList.remove('hidden')
-                            restart_button.innerText = "To the sacrad scrolls!"
+                            restart_button.innerText = "To the sacrad scrolls! Go an relearn while you still have time consider this as a Mercy from DOOM... He awaits to challenge you again"
                         }
                     }
                 }, 1000);
@@ -165,6 +167,41 @@ const quiz_data = {
         question: "What did loki become at the end of Loki Season 2?",
         options: ["Died", "Became a kang variant", "Master of stories and controls the timelines", "the one with the time"],
         answer: "Master of stories and controls the timelines"
+    },
+    {
+        question: "In the Multiverse Saga, What happens an incursion?",
+        options: [ "Time reverses completely", "Two universes collide", "A tmeline gets pruned", "A Nexus event resets"],
+        answer: "Two universes collide"
+    },
+    {
+        question: "What did Avengers: Endgame's time heist create instead of rewriting one straight timeline",
+        options: ["A single loop", "Cosmic reset", "Branching realities", "Parallel loops"],
+        answer: "Branching realities"
+    },
+    {
+        question: "What was teh Time Variance Authority originally set up to do?",
+        options: ["Prune timeline branches", "Guard the Quantum Realm", "Recruit variants", "Just monitor stuff and not interfere in anything"],
+        answer: "Prune timeline branches"
+    },
+    {
+        question: "In multiverse lore, what is a vairant",
+        options: ["Alternate-universe version", "Time displaced clone", "Timeline anomaly", "Branch-born guardian"],
+        answer: "Alternate-universe version"
+    },
+    {
+        question: "What designation is commonly used for the main MCU timeline?",
+        options: [ "Earth-828","Earth-10005","Earth-616", "Earth-616B"],
+        answer: "Earth-616"
+    },
+    {
+        question: "Which group of antiheroes and former operative steps into a team role ahead of Phase Six HINT: BOB's team?",
+        options: [ "Midnight Sons", "Young Avengers", "Masters of Evil", "Thunderbolts*"],
+        answer: "Thunderbolts*"
+    },
+    {
+        question: "In the end credits scene of Thunderbolts* a spaceship was seen entering Earth's atmosphere which belonged to ?",
+        options: ["Young Avengers", "The Fantastic Four", "Wakanda and Talokan", "X-MEN"],
+        answer: "The Fantastic Four"
     }
     //more questions to add
     ],
@@ -223,12 +260,12 @@ function start_all_audio() {
     if (audio_muted) return;
 
     if (tick_audio) {
-        tick_audio.volume = 0.35;
+        tick_audio.volume = 0.25;
         tick_audio.play().catch(() => {});
     }
     
     if (dune_audio) {
-        dune_audio.volume=0.25;
+        dune_audio.volume=0.35;
         dune_audio.play().catch(() => {});
     }
 }
@@ -236,14 +273,6 @@ function start_all_audio() {
 start_all_audio();
 
 
-function unlock_audio() {
-    start_all_audio();
-    document.removeEventListener('click', unlock_audio)
-    document.removeEventListener('keydown', unlock_audio)
-}
-
-document.addEventListener('click', unlock_audio)
-document.addEventListener('keydown', unlock_audio)
 
 
 function audio_state() {
