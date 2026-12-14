@@ -351,7 +351,7 @@ from the normal cards glasmorphic to this correct or wrong*/
     align-self: flex-start;
     line-height: 1;    
 }
-.unit p {
+.unit p {   
     font-size: 35px;
     align-self: flex-end;
 }
