@@ -10,7 +10,7 @@ body {
     font-family: 'Syncopate';
     color: #f4f1ea;
     
-    background-image: url('pictures/bg4.jpg'), url('pictures/bg5.png');
+    background-image: url('pictures/dunebg8.jpg'), url('pictures/bg5.png');
     background-size: 100vw auto, 110% auto;
     background-repeat: no-repeat, no-repeat;
     background-position: bottom , top center;
@@ -335,4 +335,14 @@ from the normal cards glasmorphic to this correct or wrong*/
     
     margin: 0.5rem 0 0;
     text-align: center;
+}
+
+#audio-button {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 50;
+    font-family: 'Syncopate';
+    font-size: 0.7rem;
+    letter-spacing: 0.06rem;
 }

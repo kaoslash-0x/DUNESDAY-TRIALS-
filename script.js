@@ -143,6 +143,7 @@ restart_button.addEventListener('click', function(){
     quiz_screen.classList.add('hidden')
     result_screen.classList.add('hidden')
     watch_list.classList.remove('hidden')
+    countdown.classList.remove('hidden')
     score = 0;
 })
 
@@ -214,6 +215,7 @@ const timerInterval = setInterval(update_countdown, 1000);
 // testing testing 1..2..3.. audio work in progress
 const tick_audio = document.getElementById('tick-audio');
 const dune_audio = document.getElementById('dune-audio');
+const audio_button = document.getElementById('audio-button')
 
 let audio_muted = false;
 
@@ -242,3 +244,26 @@ function unlock_audio() {
 
 document.addEventListener('click', unlock_audio)
 document.addEventListener('keydown', unlock_audio)
+
+
+function audio_state() {
+    [tick_audio, dune_audio].forEach(track => {
+        if (!track) return;
+        track.muted = audio_muted;
+    });
+
+    if (audio_button) {
+        audio_button.textContent = audio_muted ? 'Sound: OFF' : 'Sound: ON'
+    }
+
+    if (!audio_muted) {
+        start_all_audio();
+    }
+}
+
+if (audio_button){
+    audio_button.addEventListener('click', () => {
+        audio_muted = !audio_muted;
+        audio_state();
+    })
+}
