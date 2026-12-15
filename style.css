@@ -375,3 +375,86 @@ from the normal cards glasmorphic to this correct or wrong*/
     font-size: 0.7rem;
     letter-spacing: 0.06rem;
 }
+
+
+/*scroll workings*/
+.scroll-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.info-wrapper {
+    position: relative;
+}
+.info-wrapper:hover #legend-popup,
+.info-wrapper:focus-within #legend-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+#legend-popup {
+    position: absolute;
+    top: 46px;
+    left: 0;
+    width: 220px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: rgba(14, 28, 20, 0.92);
+    backdrop-filter: blur(2px);
+    border: 1.5px solid rgba(213, 163, 89, 0.55);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    z-index: 30;
+    font-size: 0.7rem;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+#recap-modal {
+    max-width: 560px;
+    padding: 28px;
+    border-radius: 12px;
+    background-color: rgba(213, 163, 89, 0.55);
+    backdrop-filter: blur(2px);
+    border: 1.5px solid  rgba(14, 28, 20, 0.92);
+}
+
+#recap-modal::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+#recap-modal p {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    background: none;
+
+    background-image: linear-gradient(45deg, #2cd66a 0%, #aaff0098 50%, #ffd58c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#close-recap button{
+    align-items: center;
+    text-align: center;
+}

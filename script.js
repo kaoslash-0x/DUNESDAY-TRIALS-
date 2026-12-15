@@ -296,3 +296,23 @@ if (audio_button){
         audio_state();
     })
 }
+
+
+
+//scroll pop ups 
+
+const recap_btn = document.getElementById('recap-btn')
+const recap_modal = document.getElementById('recap-modal')
+const close_recap = document.getElementById('close-recap')
+
+if (recap_btn && recap_modal) {
+    recap_btn.addEventListener('click', () => {
+        recap_modal.showModal();
+    });
+}
+
+if (close_recap && recap_modal) {
+    close_recap.addEventListener('click', () => {
+        recap_modal.close();
+    });
+}

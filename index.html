@@ -52,7 +52,54 @@
 <!--Add the bg sound effects of Doomsday clockdonw (funny thing my anolog cloking is ticking beside me) + dunes bgm or something-->
 
 <section id="watchlist">
-<h3 style="text-align: center;">Sacred ScRolls</h3>
+<!--adding key and a pop up scrooolll-->
+<div class="scroll-header">
+    <div class="info-wrapper">
+        <button id="legend-btn" class="icon-btn" type="btn" aria-label="Watchlist Color Key and more Info">i</button>
+        <div  id="legend-popup" >
+            <p style="color: green;"><strong>GREEN: </strong>Must-Watch</p>
+            <p style="color: cyan;"><strong>Blue: </strong>For the Lore</p>
+            <p style="color: goldenrod;"><strong>Yellow: </strong>optional</p>
+            <p style="color: crimson;"><strong>! Disclaimer </strong>This is just a bere-minimum list!(For DOOMSDAY build-up) Check out the Scroll icon for recap </p>
+        </div>
+    </div>
+    <h3 style="text-align: center;">Sacred ScRolls</h3>
+    <!-- a summaried scrooll i added as  arecap so you guys can skip watching everthing and recall from memory is you have already watched it-->
+    <button id="recap-btn" class="icon-btn" type="button" style="width: auto; border-radius: 5px;" aria-label="Scroll of Stories!">📜 SCROLL OF STORIES </button>
+</div>
+
+<dialog id="recap-modal">
+    <strong>
+    <h2 style="font-family: 'Rubik 80s Fade'; text-align: center; font-size: 30px;">SCROLLL OF STORIES</h2>
+    <div id="doomsday-scroll">
+        <h3 style="text-align: center; "><strong>DOOMSDAY</strong></h3>
+        <p>The following text considers that you have watched MCU grow over time</p>
+        <p><strong>1. The Time Heist:</strong> The Avengers travelled back in time to undo the Snap accidentally fracturing the timelnie into branching realities</p>
+        <p><strong>2. Loki and The TVA:</strong> Loki was captured by the Time Variance Authority, discovered the multiverse breaking apart and sacrificed himself to hold all timelines together as the god of Stories</p>
+        <p><strong>3. Incursions:</strong> Crossing universes risks catastrophic collisions called incursions.</p>
+        <p><strong>4. New Teams:</strong> Earth's newer heors, the Thunderbolts*, Fantastic Four (From another universe), X-MEN (Another universe), Wankanda and Taloken Join together to fight DOOM</p>
+        <p>For people with <strong>DOOMED attention span</strong> Take a look at this video!</p>
+        <iframe
+        src="https://www.youtube.com/embed/33ptCFGeQfY"
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Youtube Video Player"
+        allow="accelerometer; clipboad-write;"
+        allowfullscreen>
+        </iframe>
+        <a href="https://www.youtube.com/watch?v=33ptCFGeQfY" target="_blank"><button >ALL YOU NEED TO KNOW BEFORE DOOMSDAY ^</button></a>
+
+    </div>
+    <div id="dune-scroll">
+        <p>The following text considers that you have watched the previous installments DUNE part one and part two</p>
+        <p><strong>1. </strong></p>
+        <p><strong>2. </strong></p>
+        <p><strong>3. </strong></p>
+        <p><strong>4. </strong></p>
+    </div>
+    </strong>
+    <button id="close-recap">Seal Scroll</button>
+</dialog>
+
 <!--Getting across this child and indeted divs the most hectic part for me-->
 <!--ddoms media to watch list-->
     <div id="doomslist"> 
@@ -88,11 +135,6 @@
                 <img class="lore" src="pictures/avengers/noway.jpg" alt="Spider-Man: No Way Home">
                 <p>Spider-Man: No Way Home</p>
             </div>
-
-            <div class="poster">
-                <img class="lore" src="pictures/avengers/x.jpg" alt="X-Men">
-                <p>X-Men</p>
-            </div>
         
             <div class="poster">
                 <img class="lore" src="pictures/avengers/wakanda.jpg" alt="Black Panther: Wakanda Forever">
@@ -106,6 +148,12 @@
                 <img class="lore" src="pictures/avengers/chi.jpg" alt="Shang-Chi and the Legend of the Ten Rings">
                 <p>Shang-Chi and the Legend of the Ten Rings</p>
             </div>
+
+            <div class="poster">
+                <img class="lore" src="pictures/avengers/x.jpg" alt="X-Men">
+                <p>X-Men</p>
+            </div>
+
             <div class="poster">
                 <img class="optional" src="pictures/avengers/xmen2.jpg" alt="X-Men: Days of Future Past">
                 <p>X-Men: Days of Future Past</p>
