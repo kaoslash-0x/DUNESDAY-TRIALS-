@@ -3,6 +3,8 @@
 
     // variables and stuff to check what state is on ein score etc..    
     let current_state = '';
+    let timerInterval;
+
     let current_question_index = 0;
     let score = 0;
 
@@ -292,7 +294,6 @@
     }
 
     update_countdown();
-    let timerInterval;
 
 
 
@@ -301,7 +302,7 @@
     const dune_audio = document.getElementById('dune-audio');
     const audio_button = document.getElementById('audio-button')
 
-    let audio_muted = false;
+    let audio_muted = true;
 
     function start_all_audio() {
         if (audio_muted) return;
@@ -316,10 +317,6 @@
             dune_audio.play().catch(() => {});
         }
     }
-
-    start_all_audio();
-
-
 
 
     function audio_state() {
