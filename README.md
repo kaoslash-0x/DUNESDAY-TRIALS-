@@ -1,6 +1,6 @@
 # DUNESDAY-TRIALS
 
-A fan-made mashup quiz and prep hub built around the **DUNESDAY** release event—pairing *Doomsday* and *Dune: Part Three* into one site with lore trials, watchlists, story recaps, and a countdown clock.
+A fan-made mashup quiz and prep hub built around the **DUNESDAY** release event pairing *Doomsday* and *Dune: Part Three* into one site with lore trials, watchlists, story recaps, and a countdown clock.
 
 <img width="500" height="281" alt="DUNESDAY-TRIALS preview" src="https://github.com/user-attachments/assets/4e305da5-7fe2-4452-9118-7ed3b5d802e4" />
 
