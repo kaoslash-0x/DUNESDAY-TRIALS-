@@ -209,9 +209,57 @@ const quiz_data = {
     dune: [
         {
             question: "What is the valuable spice found on Arrakis called?",
-            options: ["Melange", "Arakis-Tea", "kardasheve", "Infinity sand"],
+            options: ["Melange", "Arrakis-Tea", "kardasheve", "Infinity sand"],
             answer: "Melange"
         },
+        {
+            question: "What is the title of the legendary male Bene Gesserit being capable of seeing across time-whom Lady Jessica tried to birth early?",
+            options: [ "Lisan al-Gaib", "Kwisatz Haderach","Mahdi", "Mua'Dib"],
+            answer: "Kwisatz Haderach"
+            
+        },
+        {
+            question: "What is the vocal command technique Lady Jessica and Paul use to bend others to their will?",
+            options: ["The Weirding", "The Gom Jabbar", "The Litany", "The Voice"],
+            answer: "The Voice"
+        },
+        {
+            question: "Which organization completely relies on Spice Melange to safely fold space fo rinterstellar travel?",
+            options: [ "Sardukar", "House Corrio", "Spacing Guild", "Bene Gesserit"],
+            answer: "Spacing Guild"
+        },
+        {
+            question: "Which prophecy-driven Fremen leader accepts Paul and Lady Jessica into his tribe at the end of Part One?",
+            options: ["Duncan Idaho", "Stilgar", "Jamis",  "Liet-Kynes"],
+            answer: "Stilgar"
+        },
+        {
+            question: "What sacred toxic liquid does Paul drink to unlock his full prescient visions?",
+            options: ["Spice Malange", "Gom Jabbar","Water of Life", "Desert Dew"],
+            answer: "Water of Life"
+        },
+        {
+            question: "What is the name of Baron Harkonnen's deadly nephew whome Paul challenges in a duel to claim Arrakis?",
+            options: ["Feyd-Rautha", "Glossu Rabban", "Thufir Hawat", "Gurney Halleck"],
+            answer: "Feyd-Rautha"
+        },
+        {
+            question: "Who does Paul agree to marry to claim the throne from Emperor Shaddam IV?",
+            options: ["Lady Jessica", "Chani", "Princess Irulan",  "Lady Margot"],
+            answer: "Princess Irulan"
+        },
+        {
+            question: "How does Paul force teh Emperor and the Great Houses to take his claim seriously?",
+            options: ["Threatens to destroy the spice fields", "Destroys the Imperial palace on Kaitain", "Captures the Spacing Guild's flagship",
+            "Bans all starships from Arrakis"],
+            answer: "Threatens to destroy the spice fields"
+        },
+        {
+            question: "What triggered the Holy War led by the Fremen at teh end of Dune: Part Two?",
+            options: ["Harkonnens stealing the Water of Life", "Paul dying to hands of Reyd-Rautha",
+            "Great Houses refusing Paul's rule", "Paul killing the Emperor and Karkonnens"],
+            answer: "Great Houses refusing Paul's rule"
+        }
         //more quiestions!
     ]
 }
