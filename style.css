@@ -458,3 +458,22 @@ from the normal cards glasmorphic to this correct or wrong*/
     align-items: center;
     text-align: center;
 }
+
+
+/*disclaimer for fan adme project*/
+.fan-disclaimer {
+    margin-top: 40px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.4px;
+    color: rgba(110, 78, 3, 0.55);
+    border-top: 1px solid rgba(213, 163, 89, 0.2);
+    background-color:  rgba(110, 78, 3, 0.55);
+}
+
+.fan-disclaimer p {
+    margin: 0;
+    line-height: 1.5;
+    color: #22c55e;
+}
